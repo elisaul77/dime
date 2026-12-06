@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.eli.dime'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.eli.dime'
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName "0.8"
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// La librería viene en bytecode de Java 21: se compila con ese JDK (Gradle sigue corriendo en 17).
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+dependencies {
+    // Modelos locales en el dispositivo
+    implementation 'com.google.ai.edge.litertlm:litertlm-android:0.18.1'
+}
